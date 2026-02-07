@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "WebSearch",
+      "Bash(python -c:*)",
+      "Bash(py -c:*)",
+      "Bash(npm create:*)",
+      "Bash(cmd /c \"node --version\")"
+    ]
+  }
+}

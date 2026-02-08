@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Printer, Trash2, Plus, CheckCircle, XCircle, FileText, Building, ChevronLeft, ChevronRight, Pencil } from 'lucide-react';
+import { generateAllFloorsPdf } from '../utils/generatePdf';
 
 // --- COMPONENTS ---
 
@@ -73,6 +74,7 @@ export default function DashboardDifferenziali() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [editingFloorId, setEditingFloorId] = useState(null);
   const [editingName, setEditingName] = useState('');
+  const [generating, setGenerating] = useState(false);
 
   // --- DERIVED STATE ---
   const activeFloor = floors.find(f => f.id === activeFloorId);
@@ -271,10 +273,21 @@ export default function DashboardDifferenziali() {
         </div>
         <div className="flex gap-3">
           <button
-            onClick={() => window.print()}
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+            disabled={generating}
+            onClick={async () => {
+              setGenerating(true);
+              try {
+                const blocco = headerData.blocco || 'blocco';
+                const data = (headerData.dataVerifica || '').replace(/-/g, '');
+                const filename = `Verifica_Differenziali_${blocco}_${data}.pdf`;
+                await generateAllFloorsPdf(floors, filename);
+              } finally {
+                setGenerating(false);
+              }
+            }}
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Printer size={18} /> Stampa / PDF
+            <Printer size={18} /> {generating ? 'Generazione PDF...' : 'Salva PDF'}
           </button>
         </div>
       </div>

@@ -8,7 +8,10 @@
       "Bash(python -c:*)",
       "Bash(py -c:*)",
       "Bash(npm create:*)",
-      "Bash(cmd /c \"node --version\")"
+      "Bash(cmd /c \"node --version\")",
+      "Bash(if not exist \"C:\\\\Users\\\\matte\\\\Desktop\\\\bubometro\\\\electron\" mkdir \"C:\\\\Users\\\\matte\\\\Desktop\\\\bubometro\\\\electron\")",
+      "Bash(npm install:*)",
+      "Bash(npx electron --version)"
     ]
   }
 }

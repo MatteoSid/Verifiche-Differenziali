@@ -163,9 +163,21 @@ export default function DashboardDifferenziali() {
                 if (!isNaN(time) && field !== 'tastoProva') {
                   let limit = 300;
                   if (classe === 'S') limit = 500;
-                  updatedRow.esito = time <= limit ? 'OK' : 'KO';
+                  const tastoProva = field === 'tastoProva' ? value : row.tastoProva;
+                  updatedRow.esito = (time <= limit && tastoProva) ? 'OK' : 'KO';
                 } else if (field === 'tastoProva') {
-                  if (value === false && row.tempo) updatedRow.esito = 'KO';
+                  if (row.tempo) {
+                    if (value === false) {
+                      updatedRow.esito = 'KO';
+                    } else {
+                      const timeVal = parseFloat(row.tempo);
+                      if (!isNaN(timeVal)) {
+                        let limit = 300;
+                        if (row.classe === 'S') limit = 500;
+                        updatedRow.esito = timeVal <= limit ? 'OK' : 'KO';
+                      }
+                    }
+                  }
                 }
               }
               return updatedRow;
